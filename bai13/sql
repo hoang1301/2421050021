@@ -1,0 +1,1 @@
+select p.id,p.ten_phim,p.quoc_gia,p.nam,p.do_tuoi,p.mo_ta,p.trailer,p.poster,p.banner,dd.ho_ten,tl.ten_the_loai from phim p join dao_dien dd on p.dao_dien_id=dd.id join phim_the_loai ptl on p.id=ptl.phim_id join the_loai tl on ptl.the_loai_id=tl.id 
