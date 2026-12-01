@@ -12,10 +12,9 @@
             
                 margin-bottom: 30px;
             }
-            *{
-                color:#1f3a3d;
-            }
+       
             tr ,th ,td{
+                color:#1f3a3d;
                 border: none;
                 background-color: #A6E3E9;
             }
@@ -47,13 +46,14 @@
 
     <body>
         <?php
+            
             $sql="Select p.id, p.ten_phim, p.quoc_gia, p.nam, p.do_tuoi, p.mo_ta,
                 dd.ho_ten, tl.ten_the_loai,p.trailer,p.poster From phim  p join dao_dien dd ON p.dao_dien_id=dd.id
             join phim_the_loai ptl ON p.id=ptl.phim_id join the_loai tl on ptl.the_loai_id=tl.id
             ";
             $res=mysqli_query($conn,$sql);
         ?>
-        <h1>PHIM</h1>
+        <h1 style="color: white;">PHIM</h1>
         <br>
         <table>
             <tr>
@@ -67,6 +67,7 @@
                 <th>Trailer</th>
                 <th>poster</th>
                 <th>Chức Năng</th>
+
             </tr>
                 <?php
 
@@ -103,8 +104,7 @@
             
         </table>
         <a class="btn-add" href="index.php?page_layout=themphim">Thêm Phim</a>
-        <a class="btn-add" href="index.php?page_layout=themdaodien">Thêm Đạo Diễn</a>
-        <a class="btn-add" href="index.php?page_layout=themtheloai">Thêm Thể Loại</a>
+        
 
 
 

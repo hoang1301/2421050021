@@ -1,3 +1,22 @@
+<?php
+
+    if (isset($_POST['user'], $_POST['password'])) {
+        $user = $_POST['user'];
+        $password = $_POST['password'];
+        $sql = "SELECT * FROM `nguoi_dung` WHERE ten_dang_nhap = '$user' and mat_khau = '$password'";
+        $result = mysqli_query($conn, $sql);
+
+        if (mysqli_num_rows($result) > 0) {
+            $tdn=mysqli_fetch_assoc($result);
+            $_SESSION['dangnhap'] = $tdn['ten_dang_nhap'];
+            header("Location: index.php");
+            exit;
+        } else {
+            $dangnhap_error = "Tên đăng nhập hoặc mật khẩu không chính xác!";
+        }
+    }
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,8 +25,9 @@
     <title>DangNhap</title>
     <style>
         body{
-            background-color: #E3FDFD;
+            background-color: #000000;
         }
+        
         .khoi{
             border: none;
             border-radius: 10px;
@@ -35,6 +55,7 @@
         }
         .nhap input{
             height: 30px;
+            color: #000000;
         }
         .nhap button{
             margin-left: 33px;
@@ -60,10 +81,14 @@
     </style>
 </head>
 <body>
+
     <div class="khoi">
         <div class="" >
             <h1>Đăng nhập</h1>
-            <form class="nhap" action="dangnhap.php" method="POST">
+            <?php if (isset($dangnhap_error)) { ?>
+                <p><?php echo $dangnhap_error; ?></p>
+            <?php } ?>
+            <form class="nhap" method="POST">
                 <!-- <p><b>Tên đăng nhập</b></p> -->
                 <input type="text" name="user" id="" placeholder="Tên đăng nhập">
                 <!-- <p><b>Mật khẩu</b></p> -->
@@ -73,28 +98,4 @@
             </form>
         </div>
     </div>
-    <?php
-        // Su dung include de ket noi 2 file php
-        include 'connect.php'; 
-        session_start();
-        if(isset($_POST['user']) && isset($_POST['password'])){
-            $user = $_POST['user'];
-            $password = $_POST['password'];
-
-            $sql = "SELECT * FROM `nguoi_dung` WHERE ten_dang_nhap = '$user' and mat_khau = '$password'";
-
-            $result = mysqli_query($conn,$sql);
-
-            if(mysqli_num_rows($result) > 0){
-                
-                $_SESSION['dangnhap'] = "thanhcong";
-                header("Location: index.php");
-            }
-            else{
-                echo "Tên đăng nhập hoặc mật khẩu không chính xác!";
-            }
-        }
-    ?>
-
 </body>
-</html>

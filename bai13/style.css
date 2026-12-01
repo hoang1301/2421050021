@@ -1,3 +1,7 @@
+*{
+    text-decoration: none;
+    color: white;
+}
 body{
     background-color: #000000;
     margin: 0px;
@@ -9,15 +13,12 @@ body{
 }
 .thanh-chuc-nang{
     margin: 0px;   
-    width: 97.9%;
+    width: 100%;
     background-color: #564d4d;
     height: 50px;
     list-style: none;
     display: flex;
-    gap :30px;
-    align-items: center;
-
-
+    font-size: 15px;
 }
 .logo{
     height: 30px;
@@ -70,6 +71,7 @@ main{
 .gioi-thieu{
     display: flex;
     justify-content: center;
+    background-color: #564d4d;
 }
 .gioi-thieu ul{
     list-style: none;
@@ -77,4 +79,34 @@ main{
     flex-direction: column;
     gap: 10px;
 
+}
+.trai{
+    list-style: none;
+    display: flex;
+    width: 100%;
+    justify-content: end;
+    margin-right: 30px;
+    
+
+    
+    
+}
+.trai ul{
+    display: flex;
+    gap: 30px;
+}
+.phai{
+    display: flex;
+    height: 100%;
+    width: 70%;
+}
+ul{
+    list-style: none;
+}
+.phai ul{
+    display: flex;
+    gap: 20px;
+    
+    
+    
 }

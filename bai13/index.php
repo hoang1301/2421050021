@@ -1,3 +1,8 @@
+<?php
+     session_start();
+     include 'connect.php';
+
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,107 +10,147 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
-<?php
-        include 'connect.php';
-         if(isset($_GET['page_layout'])){
-            $page = $_GET['page_layout'];
-            switch($page){
-                case 'trangchu':
-                    include 'trangchu.php';
-                    break;
-                case 'taikhoan':
-                    include 'taikhoan.php';
-                    break;
-                case 'danhmuc':
-                    include 'danhmuc.php';
-                    break;
-                case 'phim':
-                    include 'phim.php';
-                    break;
-                case 'xoaphim':
-                    include 'xoaphim.php';
-                break;
-                case 'suaphim':
-                    include 'suaphim.php';
-                break;
-                case 'themphim':
-                    include 'themphim.php';
-                break;
-                case 'themdaodien':
-                    include 'themdaodien.php';
-                break;
-                case 'themtheloai':
-                include 'themtheloai.php';
-                break;
-                case 'suatheloai':
-                    include 'suatheloai.php';
-                break;
-                case 'xoatheloai':
-                     include 'xoatheloai.php';
-                break;
-               case 'capnhatk':
-                    include 'capnhatk.php';
-                break;
-            }
-        }
-       
-        $sql_linhtinh="Select * from linhtin";
-        $res_lt=mysqli_query($conn,$sql_linhtinh);
-        $banner=mysqli_fetch_assoc($res_lt);
 
-
-?>
 <body>
    <header>
-        <ul class="thanh-chuc-nang">
-            <li><img class="logo" src="https://occ.a.nflxso.net/dnmt/api/v6/iL4oJVDYZ8KLSrJ6eG2OwtghbfQ/AAAAAfvXMV3j5jJJXHjWo2Gzv6WgejyykrPhC9EcFZUmNc8K7TEnKH0bpu6QcY6xacpJ3nIGLg_23K6IhF5es11UpRhFBqmonagG17QKc71Yo5VREDM2ZMZ4AHKOnEIPj8i5NEON31iYaZQ.svg" alt=""></li>
-            <li>Trang Chủ</li>
-            <li>Nhân vật</li>
-            <li>Series</li>
-            <li>Phim</li>
-            <li>Mới & Phổ biến</li>
-            <li>Netfix của tôi</li>
-            <li>duyệt theo ngôn ngữ</li>
-        </ul>
+   
+       <div class="thanh-chuc-nang">
+            <div class="phai">
+                  
+                   <ul>
+                        <li><a href="index.php?page_layout=trangchu"><img class="logo" src="logo.svg"></a></li>
+                        <li><a href="index.php?page_layout=trangchu">Trang Chủ</a></li>
+                        <li><a href="index.php?page_layout=daodien">Nhân vật</a></li>   
+                        <li><a href="index.php?page_layout=phim">Phim</a></li>
+                        <li>Netfix của tôi</li>
+                       
+                   </ul>
+                    
+                
+            </div>
+           <div class="trai">
+                <?php
+                    if(isset($_SESSION['dangnhap'])){
+         
+                ?>
+                <ul>    <li>Xin chào, <b><?php echo $_SESSION['dangnhap']; ?></a></li>  <li><a href="index.php?page_layout=dangxuat">dang xuat</a></li> </ul>
+               
+                
+                <?php } else{?>
+                    <ul>
+                        <li><a href="index.php?page_layout=dangnhap">Đăng Nhập</a></li>
+                        <li><a href="index.php?page_layout=dangki">Đăng kí</a></li>
+                    </ul>
+                <?php } ?>
+               
+                
+                <ul>
+                    
+                </ul>       
+          </div>
+            
+       </div>
+       
    </header>
    <main>
-        
-        <div class="moi"><img src="<?php echo $banner['link']?>" alt=""></div>
+        <main>
         <?php
-            $ds_tl="select * from the_loai";
-            $res=mysqli_query($conn,$ds_tl);
-            
-           
-            while( $tl=mysqli_fetch_assoc($res)){
-            $tl_id=$tl['id'];
-            $sql_phim = "SELECT p.id, p.ten_phim, p.quoc_gia, p.nam, p.do_tuoi, p.mo_ta, p.trailer, p.poster, p.banner, dd.ho_ten, tl.ten_the_loai 
-                        FROM phim p 
-                        JOIN dao_dien dd ON p.dao_dien_id = dd.id 
-                        JOIN phim_the_loai ptl ON p.id = ptl.phim_id 
-                        JOIN the_loai tl ON ptl.the_loai_id = tl.id 
-                        WHERE tl.id = $tl_id";                
-            $res_phim=mysqli_query($conn,$sql_phim);
-               
-              
-        ?>
-          
-          <div class="phim">
-            <p><?php echo $tl['ten_the_loai']; ?></p>
-            <ul class="list-phim">
-                
-                
-                <?php while($phim=mysqli_fetch_assoc($res_phim)) {
-                    
-                ?>
-                    <li class="anh-phim"><img src="<?php echo $phim['banner']?>" alt=""> <p><?php echo $phim['ten_phim'] ?></p> </li>   
-                <?php } ?>
-            </ul>
+        $page = $_GET['page_layout'] ?? 'trangchu';
 
-          </div>
-        <?php    
-            }
+        switch($page){
+            case 'dangnhap':
+                include 'dangnhap.php';
+                break;
+            case 'dangki':
+                include 'themtaikhoan.php';
+                break;
+          
+            case 'taikhoan':
+                include 'taikhoan.php';
+                break;
+            case 'danhmuc':
+                include 'danhmuc.php';
+                break;
+            case 'phim':
+                include 'phim.php';
+                break;
+            case 'xoaphim':
+                include 'xoaphim.php';
+                break;
+            case 'suaphim':
+                include 'suaphim.php';
+                break;
+            case 'themphim':
+                include 'themphim.php';
+                break;
+            case 'themdaodien':
+                include 'themdaodien.php';
+                break;
+            case 'themtheloai':
+                include 'themtheloai.php';
+                break;
+            case 'suatheloai':
+                include 'suatheloai.php';
+                break;
+            case 'xoatheloai':
+                include 'xoatheloai.php';
+                break;
+            case 'capnhatk':
+                include 'capnhatk.php';
+                break;
+            case 'dangxuat':
+                include 'dangxuat.php';
+                break;
+            case 'xemphim':
+                include 'xemphim.php';
+                break;
+            case 'daodien':
+                include 'daodien.php';
+                break;
+            case 'xoadaodien':
+                include 'xoadaodien.php';
+                break;
+
+            case 'trangchu':
+            default:
+                $sql_linhtinh = "SELECT * FROM linhtin";
+                $res_lt = mysqli_query($conn, $sql_linhtinh);
+                $banner = mysqli_fetch_assoc($res_lt);
         ?>
+                <div class="moi"><a href="http://localhost:3000/index.php?page_layout=xemphim&id=18"><img src="<?php echo $banner['link']?>"</a></div>
+                <?php
+                $ds_tl = "SELECT * FROM the_loai";
+                $res = mysqli_query($conn, $ds_tl);
+                
+                while($tl = mysqli_fetch_assoc($res)){
+                    $tl_id = $tl['id'];
+                    $sql_phim = "SELECT p.id, p.ten_phim, p.quoc_gia, p.nam, p.do_tuoi, p.mo_ta, p.trailer, p.poster, p.banner, dd.ho_ten, tl.ten_the_loai 
+                                FROM phim p 
+                                JOIN dao_dien dd ON p.dao_dien_id = dd.id 
+                                JOIN phim_the_loai ptl ON p.id = ptl.phim_id 
+                                JOIN the_loai tl ON ptl.the_loai_id = tl.id 
+                                WHERE tl.id = $tl_id";                
+                    $res_phim = mysqli_query($conn, $sql_phim);
+                ?>
+                    <div class="phim">
+                        <p><?php echo $tl['ten_the_loai']; ?></p>
+                        <ul class="list-phim">
+                            <?php while($phim = mysqli_fetch_assoc($res_phim)) { ?>
+                                <li class="anh-phim">
+                                    <img src="<?php echo $phim['banner']; ?>" alt=""> 
+                                    <p><a href="index.php?page_layout=xemphim&id=<?php echo $phim['id']; ?>"><?php echo $phim['ten_phim']; ?></a></p> 
+                                </li> 
+                            <?php } ?>
+                        </ul>
+                    </div>
+                <?php    
+                }
+                break; 
+        }
+        ?>
+   </main>
        
    </main>
    <footer>
@@ -133,7 +178,7 @@
             </div>
             <div class="gt">
                 <ul>
-                    <li>Quan hẹ với nhà đầu tư</li>
+                    <li><a href="#">Quan hẹ với nhà đầu tư</a></li>
                     <li>Thông báo pháp lý</li>
                     
                 </ul>

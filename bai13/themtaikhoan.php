@@ -15,12 +15,15 @@
         text-align: center;
     }
     input{
+        
         width: 100%;
         height: 30px;
         margin:10px 0;
         border-radius: 5px;
     }
     form{
+                color: black;
+
         padding: 10px;
     }
     h1{
