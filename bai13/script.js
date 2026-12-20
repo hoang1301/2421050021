@@ -1,3 +1,0 @@
-function doibanner(var id) {
-
-}

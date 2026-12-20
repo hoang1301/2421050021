@@ -103,7 +103,6 @@
                 ?>
             
         </table>
-        <a class="btn-add" href="index.php?page_layout=themphim">Thêm Phim</a>
         
 
 

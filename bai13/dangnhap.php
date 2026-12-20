@@ -1,5 +1,5 @@
 <?php
-
+        session_start();
     if (isset($_POST['user'], $_POST['password'])) {
         $user = $_POST['user'];
         $password = $_POST['password'];
@@ -77,6 +77,11 @@
             margin-top: 10px;
             text-align: center;
         }
+        .error-msg {
+            color: #b00020;
+            margin: 6px 0;
+            font-size: 14px;
+        }
         
     </style>
 </head>
@@ -86,8 +91,9 @@
         <div class="" >
             <h1>Đăng nhập</h1>
             <?php if (isset($dangnhap_error)) { ?>
-                <p><?php echo $dangnhap_error; ?></p>
+                <p class="error-msg"><?php echo htmlspecialchars($dangnhap_error); ?></p>
             <?php } ?>
+
             <form class="nhap" method="POST">
                 <!-- <p><b>Tên đăng nhập</b></p> -->
                 <input type="text" name="user" id="" placeholder="Tên đăng nhập">

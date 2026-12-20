@@ -10,7 +10,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link rel="stylesheet" href="style.css">
-    
 </head>
 
 <body>
@@ -40,8 +39,8 @@
                 
                 <?php } else{?>
                     <ul>
-                        <li><a href="index.php?page_layout=dangnhap">Đăng Nhập</a></li>
-                        <li><a href="index.php?page_layout=dangki">Đăng kí</a></li>
+                        <li><a href=dangnhap.php">Đăng Nhập</a></li>
+                        <li><a href="">Đăng kí</a></li>
                     </ul>
                 <?php } ?>
                
@@ -54,7 +53,7 @@
        </div>
        
    </header>
-   <main>
+  
         <main>
         <?php
         $page = $_GET['page_layout'] ?? 'trangchu';
@@ -66,7 +65,6 @@
             case 'dangki':
                 include 'themtaikhoan.php';
                 break;
-          
             case 'taikhoan':
                 include 'taikhoan.php';
                 break;
@@ -112,7 +110,9 @@
             case 'xoadaodien':
                 include 'xoadaodien.php';
                 break;
-
+            case 'chitiet':
+                include 'chitiet.php';
+                break;
             case 'trangchu':
             default:
                 $sql_linhtinh = "SELECT * FROM linhtin";
@@ -140,7 +140,7 @@
                             <?php while($phim = mysqli_fetch_assoc($res_phim)) { ?>
                                 <li class="anh-phim">
                                     <img src="<?php echo $phim['banner']; ?>" alt=""> 
-                                    <p><a href="index.php?page_layout=xemphim&id=<?php echo $phim['id']; ?>"><?php echo $phim['ten_phim']; ?></a></p> 
+                                    <p><a href="index.php?page_layout=chitiet&id=<?php echo $phim['id']; ?>"><?php echo $phim['ten_phim']; ?></a></p> 
                                 </li> 
                             <?php } ?>
                         </ul>
@@ -152,7 +152,7 @@
         ?>
    </main>
        
-   </main>
+   
    <footer>
         <div class="gioi-thieu">
             <div class="gt">
